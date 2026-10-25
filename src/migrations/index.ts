@@ -16,6 +16,7 @@ import * as migration_20251215_212624 from './20251215_212624';
 import * as migration_20260315_191343 from './20260315_191343';
 import * as migration_20260318_003046 from './20260318_003046';
 import * as migration_20261024_194931_add_reset_password_requested_at from './20261024_194931_add_reset_password_requested_at';
+import * as migration_20261025_125049_add_media_object_key from './20261025_125049_add_media_object_key';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261024_194931_add_reset_password_requested_at.up,
     down: migration_20261024_194931_add_reset_password_requested_at.down,
-    name: '20261024_194931_add_reset_password_requested_at'
+    name: '20261024_194931_add_reset_password_requested_at',
+  },
+  {
+    up: migration_20261025_125049_add_media_object_key.up,
+    down: migration_20261025_125049_add_media_object_key.down,
+    name: '20261025_125049_add_media_object_key'
   },
 ];
