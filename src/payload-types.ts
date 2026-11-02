@@ -1059,34 +1059,10 @@ export interface Home {
   blocks?:
     | (
         | {
-            /**
-             * Text on the first screen, next to the featured course card. Leave a field empty to use the site default.
-             */
-            hero?: {
-              heading?: string | null;
-              description?: string | null;
-              /**
-               * Short line under the learner count. Write {name} where the instructor name should appear, e.g. "Taught live by {name}".
-               */
-              instructorLine?: string | null;
-            };
-            /**
-             * Heading of the intro band below the hero.
-             */
             title: string;
             titleHighlight: string;
-            /**
-             * Paragraph of the intro band below the hero.
-             */
             subtitle?: string | null;
-            /**
-             * Only used as the hero picture when no course has a syllabus.
-             */
             image?: (number | null) | Media;
-            /**
-             * Course shown in the hero card. Leave empty to show the course enrolling soonest, or else the most popular.
-             */
-            featuredCourse?: (number | null) | Course;
             primaryAction: {
               label: string;
               href: string;
@@ -1094,23 +1070,6 @@ export interface Home {
             secondaryAction: {
               label: string;
               href: string;
-            };
-            /**
-             * Heading above the course cards. Leave a field empty to use the site default.
-             */
-            coursesSection?: {
-              heading?: string | null;
-              subtitle?: string | null;
-              linkLabel?: string | null;
-            };
-            /**
-             * The instructor name, photo and bio come from the course. Leave the heading empty to use the site default.
-             */
-            instructorSection?: {
-              /**
-               * Write {name} where the instructor name should appear, e.g. "Taught live by {name}".
-               */
-              heading?: string | null;
             };
             id?: string | null;
             blockName?: string | null;
@@ -1268,18 +1227,10 @@ export interface HomeSelect<T extends boolean = true> {
         homeBanner?:
           | T
           | {
-              hero?:
-                | T
-                | {
-                    heading?: T;
-                    description?: T;
-                    instructorLine?: T;
-                  };
               title?: T;
               titleHighlight?: T;
               subtitle?: T;
               image?: T;
-              featuredCourse?: T;
               primaryAction?:
                 | T
                 | {
@@ -1291,18 +1242,6 @@ export interface HomeSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     href?: T;
-                  };
-              coursesSection?:
-                | T
-                | {
-                    heading?: T;
-                    subtitle?: T;
-                    linkLabel?: T;
-                  };
-              instructorSection?:
-                | T
-                | {
-                    heading?: T;
                   };
               id?: T;
               blockName?: T;
